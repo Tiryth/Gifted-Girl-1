@@ -1,0 +1,255 @@
+===================================================
+   ANIMATION SLIDER CONTROLLER COM MÚLTIPLAS ANIMAÇÕES
+===================================================
+
+Este sistema permite controlar múltiplas animações usando:
+- Um SLIDER para avançar/retroceder a animação manualmente
+- BOTÕES para trocar entre diferentes animações
+
+===================================================
+   MÉTODO RÁPIDO (RECOMENDADO)
+===================================================
+
+PASSO 1: ADICIONAR O SCRIPT PRINCIPAL
+---------------------------------------------------
+1. Selecione o GameObject com o Animator
+2. Add Component > AnimationSliderController
+
+PASSO 2: CRIAR UI
+---------------------------------------------------
+1. Criar Slider:
+   - Botão direito na Hierarchy > UI > Slider
+
+2. Criar Botões (um para cada animação):
+   - Botão direito na Hierarchy > UI > Button
+   - Repita para cada animação que quiser controlar
+
+PASSO 3: CONFIGURAR ANIMAÇÕES
+---------------------------------------------------
+1. Selecione o objeto com AnimationSliderController
+2. No Inspector, em "Animations", clique no "+"
+3. Adicione cada animação:
+   - Animation Name: Nome exato no Animator (ex: "Walk")
+   - Display Name: Nome para mostrar no botão (ex: "Caminhar")
+
+Repita para todas as animações (Walk, Run, Jump, etc.)
+
+PASSO 4: CONECTAR SLIDER
+---------------------------------------------------
+1. Ainda no AnimationSliderController
+2. Em "Animation Slider": Arraste o Slider UI
+
+PASSO 5: CONFIGURAR BOTÕES (Método Fácil)
+---------------------------------------------------
+Para cada botão:
+
+1. Selecione o botão na Hierarchy
+2. Add Component > AnimationButton
+3. Configure:
+   - Animation Controller: Arraste o objeto com AnimationSliderController
+   - Animation Index: 0 para primeira animação, 1 para segunda, etc.
+   - Button Text: Arraste o componente Text do botão (filho do botão)
+   - Use Animation Name As Text: ✓ (marcado)
+
+O texto do botão será configurado automaticamente!
+
+===================================================
+   CONFIGURAÇÃO COMPLETA
+===================================================
+
+PASSO 1: CONFIGURAR O OBJETO COM ANIMATOR
+---------------------------------------------------
+1. Selecione o GameObject que possui o Animator
+2. Add Component > AnimationSliderController
+3. No Inspector, configure:
+
+   REFERÊNCIAS:
+   - Animator: Arraste o Animator do mesmo objeto
+   - Animation Slider: Arraste o Slider UI
+
+   ANIMAÇÕES DISPONÍVEIS:
+   - Clique no "+" para adicionar cada animação
+   - Para cada animação:
+     * Animation Name: Nome exato do estado no Animator
+     * Display Name: Nome amigável (opcional)
+
+   Exemplo:
+   Animação 0:
+   - Animation Name: "Idle"
+   - Display Name: "Parado"
+
+   Animação 1:
+   - Animation Name: "Walk"
+   - Display Name: "Caminhar"
+
+   Animação 2:
+   - Animation Name: "Run"
+   - Display Name: "Correr"
+
+   CONFIGURAÇÕES:
+   - Animator Layer: 0 (geralmente)
+   - Pause On Start: ✓ (recomendado)
+   - Start Animation Index: 0 (qual animação começa)
+
+PASSO 2: CRIAR SLIDER UI
+---------------------------------------------------
+1. Hierarchy > Botão direito > UI > Slider
+2. Isso cria Canvas, EventSystem e Slider
+3. Posicione na tela como preferir
+
+PASSO 3: CRIAR BOTÕES DE ANIMAÇÃO
+---------------------------------------------------
+
+OPÇÃO A - Usar AnimationButton (Recomendado):
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1. Para cada animação, crie um botão:
+   - Hierarchy > Botão direito > UI > Button
+
+2. Selecione cada botão e:
+   - Add Component > AnimationButton
+   - Animation Controller: Arraste o objeto com AnimationSliderController
+   - Animation Index: 0, 1, 2, etc. (ordem das animações)
+   - Button Text: Arraste o Text filho do botão
+   - Use Animation Name As Text: ✓
+
+O script atualiza o texto automaticamente!
+
+OPÇÃO B - Configuração Manual:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1. Crie botões: UI > Button
+
+2. Para cada botão:
+   - No evento OnClick, clique no "+"
+   - Arraste o objeto com AnimationSliderController
+   - Selecione: AnimationSliderController > ChangeAnimation
+   - Digite o número da animação (0, 1, 2...)
+
+PASSO 4: ENCONTRAR NOMES DAS ANIMAÇÕES
+---------------------------------------------------
+1. Selecione o objeto com Animator
+2. Window > Animation > Animator
+3. Os nomes nas caixas são os "Animation Name"
+
+===================================================
+   EXEMPLOS DE CONFIGURAÇÃO
+===================================================
+
+EXEMPLO 1 - Personagem com 3 animações
+---------------------------------------------------
+GameObject: "Player"
+├─ Animator (configurado)
+└─ AnimationSliderController
+    ├─ Animator: Player (Animator)
+    ├─ Animation Slider: Canvas/AnimSlider
+    ├─ Animations (tamanho 3):
+    │   ├─ [0]: Name="Idle", Display="Parado"
+    │   ├─ [1]: Name="Walk", Display="Andar"
+    │   └─ [2]: Name="Run", Display="Correr"
+    └─ Settings:
+        ├─ Animator Layer: 0
+        ├─ Pause On Start: ✓
+        └─ Start Animation Index: 0
+
+Canvas
+├─ AnimSlider (Slider UI)
+├─ BtnIdle (Button com AnimationButton, index=0)
+├─ BtnWalk (Button com AnimationButton, index=1)
+└─ BtnRun (Button com AnimationButton, index=2)
+
+EXEMPLO 2 - Apenas 2 animações
+---------------------------------------------------
+GameObject: "Character"
+└─ AnimationSliderController
+    └─ Animations (tamanho 2):
+        ├─ [0]: Name="Attack"
+        └─ [1]: Name="Defend"
+
+Canvas
+├─ Slider
+├─ ButtonAttack (index=0)
+└─ ButtonDefend (index=1)
+
+===================================================
+   MÉTODOS ÚTEIS PARA BOTÕES
+===================================================
+
+Além de trocar animações, você pode usar:
+
+PlayAnimation()
+- Toca a animação atual normalmente (não pausada)
+
+PauseAnimation()
+- Pausa a animação atual
+
+ResetAnimation()
+- Volta a animação atual para o início
+
+ChangeAnimation(int index)
+- Troca para animação pelo índice
+
+ChangeAnimationByName(string name)
+- Troca para animação pelo nome
+
+===================================================
+   DICAS E TRUQUES
+===================================================
+
+✓ O slider sempre vai de 0 (início) a 1 (fim)
+✓ Você pode arrastar o slider para ver frame a frame
+✓ A animação pausa quando você mexe no slider
+✓ Use DisplayName para nomes bonitos nos botões
+✓ Animation Index começa em 0 (primeiro = 0, segundo = 1...)
+✓ Você pode ter quantas animações quiser na lista
+
+===================================================
+   PROBLEMAS COMUNS E SOLUÇÕES
+===================================================
+
+"Nada acontece ao clicar no botão"
+→ Verifique se Animation Index está correto (0, 1, 2...)
+→ Verifique se o AnimationController está conectado
+
+"Nada acontece ao mover o slider"
+→ Verifique se os nomes das animações estão corretos
+→ Verifique se Animator e Slider estão conectados
+
+"Warning: Nenhuma animação foi adicionada"
+→ Adicione pelo menos uma animação na lista
+
+"Erro: Índice inválido"
+→ O Animation Index é maior que a quantidade de animações
+→ Se tem 3 animações, use índices 0, 1 e 2
+
+"O texto do botão não atualiza"
+→ Verifique se Button Text está conectado
+→ Verifique se Use Animation Name As Text está marcado
+
+"A animação não pausa"
+→ Marque "Pause On Start" no AnimationSliderController
+
+===================================================
+   TESTANDO O SISTEMA
+===================================================
+
+1. Entre no Play Mode
+2. Clique nos botões - a animação deve trocar
+3. Mova o slider - deve controlar a animação atual
+4. O Console deve mostrar: "Animação mudada para: [nome]"
+
+===================================================
+   WORKFLOW RECOMENDADO
+===================================================
+
+1. Configure o Animator Controller com suas animações
+2. Adicione AnimationSliderController ao GameObject
+3. Adicione todas as animações na lista
+4. Crie o Slider e conecte
+5. Crie os botões e adicione AnimationButton
+6. Teste no Play Mode!
+
+===================================================
+
+Pronto! Agora você tem controle total sobre suas
+animações com slider e botões! 🎮
+
+===================================================

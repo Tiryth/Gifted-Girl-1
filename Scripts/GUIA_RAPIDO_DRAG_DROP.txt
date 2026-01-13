@@ -1,0 +1,175 @@
+═══════════════════════════════════════════════════
+   GUIA RÁPIDO - DRAG AND DROP COM ANIMAÇÕES
+═══════════════════════════════════════════════════
+
+Sistema: Arrastar objetos → Soltar → Ativar animações
+
+═══════════════════════════════════════════════════
+   CHECKLIST RÁPIDO
+═══════════════════════════════════════════════════
+
+□ OBJETO PRINCIPAL (ex: Player)
+  ├─ Animator (com animações configuradas)
+  └─ AnimationSliderController
+      ├─ Adicionar todas as animações
+      └─ Conectar Animator e Slider
+
+□ DROP ZONE (área invisível)
+  ├─ Box Collider (Is Trigger: ✓)
+  └─ DropZone
+      ├─ Adicionar IDs dos objetos aceitos
+      ├─ Definir qual animação cada objeto ativa
+      └─ Conectar Animation Controller e UI Manager
+
+□ OBJETOS ARRASTÁVEIS (ex: Cubos)
+  ├─ Collider (qualquer tipo)
+  └─ DraggableObject
+      └─ Definir Object ID único
+
+□ UI (Canvas)
+  ├─ Panel com AnimationUIManager
+  ├─ Slider
+  └─ Botões (manual ou automático)
+
+□ CÂMERA
+  └─ Tag: MainCamera
+
+═══════════════════════════════════════════════════
+   CONFIGURAÇÃO EM 5 MINUTOS
+═══════════════════════════════════════════════════
+
+1️⃣ PLAYER (objeto com animações)
+   → Add Component: AnimationSliderController
+   → Adicionar animações: Idle, Walk, Run...
+
+2️⃣ DROP ZONE
+   → Create Empty GameObject
+   → Add Component: Box Collider (Is Trigger ✓)
+   → Add Component: DropZone
+   → Em "Accepted Objects", adicionar:
+      - Object ID: "Cubo1" → Animation Index: 0
+      - Object ID: "Cubo2" → Animation Index: 1
+
+3️⃣ OBJETOS ARRASTÁVEIS
+   → Create Cube
+   → Add Component: DraggableObject
+   → Object ID: "Cubo1"
+   (Repetir para cada objeto)
+
+4️⃣ UI
+   → Create Canvas
+   → Create Panel
+   → Add Component: AnimationUIManager (no Panel)
+   → Create Slider (dentro do Panel)
+   → Create Buttons (dentro do Panel)
+
+5️⃣ CONECTAR
+   → Player: Animation Slider = Slider
+   → DropZone: Animation Controller = Player
+   → DropZone: UI Manager = Panel
+
+═══════════════════════════════════════════════════
+   VALORES RECOMENDADOS
+═══════════════════════════════════════════════════
+
+DraggableObject:
+- Drag Distance: 10
+- Smooth Speed: 10
+- Return To Start If Not Dropped: ✓
+- Drag Scale: 1.2
+
+DropZone:
+- Accept All Objects: ☐
+- Show Visual Feedback: ✓
+
+AnimationSliderController:
+- Animator Layer: 0
+- Pause On Start: ✓
+- Start Animation Index: 0
+
+AnimationUIManager:
+- Start Hidden: ✓
+- Use Fade Animation: ✓
+- Fade Speed: 5
+
+═══════════════════════════════════════════════════
+   EXEMPLO PRÁTICO
+═══════════════════════════════════════════════════
+
+CENÁRIO: 3 cubos, cada um ativa uma animação
+
+Configuração:
+
+Player
+└─ AnimationSliderController
+   └─ Animations:
+      [0] "Idle"
+      [1] "Walk"
+      [2] "Run"
+
+DropZone
+└─ Accepted Objects:
+   [0] ID: "CuboIdle"  → Index: 0
+   [1] ID: "CuboWalk"  → Index: 1
+   [2] ID: "CuboRun"   → Index: 2
+
+CuboIdle   → Object ID: "CuboIdle"
+CuboWalk   → Object ID: "CuboWalk"
+CuboRun    → Object ID: "CuboRun"
+
+RESULTADO:
+- Arrastar CuboIdle → Ativa animação Idle
+- Arrastar CuboWalk → Ativa animação Walk
+- Arrastar CuboRun → Ativa animação Run
+
+═══════════════════════════════════════════════════
+   TESTE RÁPIDO
+═══════════════════════════════════════════════════
+
+1. Play Mode
+2. Clique e arraste um cubo
+3. Solte sobre a drop zone
+4. ✓ Animação deve trocar
+5. ✓ UI deve aparecer
+6. ✓ Slider e botões devem funcionar
+
+═══════════════════════════════════════════════════
+   TROUBLESHOOTING RÁPIDO
+═══════════════════════════════════════════════════
+
+❌ Não arrasta
+   → Câmera precisa ter tag "MainCamera"
+   → Objeto precisa ter Collider
+
+❌ Não detecta drop zone
+   → Drop Zone precisa ter collider com "Is Trigger"
+   → Aumente o tamanho do collider
+
+❌ Animação não muda
+   → Object ID deve ser EXATO (case-sensitive)
+   → Verificar Animation Index
+
+❌ UI não aparece
+   → Conectar UI Manager na DropZone
+   → Marcar "Start Hidden" no AnimationUIManager
+
+═══════════════════════════════════════════════════
+   GERAR BOTÕES AUTOMATICAMENTE
+═══════════════════════════════════════════════════
+
+Economize tempo! Use AnimationButtonGenerator:
+
+1. No Panel/ButtonsContainer
+2. Add Component → AnimationButtonGenerator
+3. Configure:
+   - Animation Controller: Player
+   - Buttons Parent: ButtonsContainer
+   - Generate On Start: ✓
+4. Play Mode → Botões criados automaticamente!
+
+═══════════════════════════════════════════════════
+
+Para documentação completa, veja:
+SISTEMA_DRAG_AND_DROP_COMPLETO.txt
+
+═══════════════════════════════════════════════════
